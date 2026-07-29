@@ -34,7 +34,7 @@ end tell
 
 **Change device location**
 
-This example changes the location of the currently selected device to a default location. If no device is selected you will get an error. After waiting 2 seconds the location is reset to the original location.
+This example relocates the selected map. Relocation sets both the reported and stable anchor locations, discards any route, and leaves playback paused. After two seconds, `reset simulation` restores the device's real location.
 
 ``` applescript
 tell application "LocationSimulator"
@@ -42,58 +42,61 @@ tell application "LocationSimulator"
     set myMap to map view of win
     tell myMap
         -- {latitude, longitude}
-        set current location to {37.3305976, -122.0265794}
+        relocate to {37.3305976, -122.0265794}
         delay 2.0
-        reset location
+        reset simulation
     end tell
 end tell
 ```
 
-**Move device location**
+**Step heading movement**
 
-This example defines a function you can use to move left, right, up, down or in the direction of heading. 
+This example changes the heading and advances the paused heading trajectory exactly once.
 
 ``` applescript
-on moveLocation(direction)
+on stepInDirection(direction)
     tell application "LocationSimulator"
         set myMap to map view of first window
         tell myMap
             if direction is "up" then
                 set heading to 0
             else if direction is "left" then
-                set heading to 90
+                set heading to 270
             else if direction is "down" then
                 set heading to 180
             else if direction is "right" then
-                set heading to 270
+                set heading to 90
             end if
 
-            move in direction of heading
+            step movement
         end tell
     end tell
-end moveLocation
+end stepInDirection
 ...
 
-my moveLocation("left")
+my stepInDirection("left")
 ```
 
-**Toggle automatic movement**
+**Control playback**
 
-This example toggles the automatic movement feature on or off.  
+Trajectory and playback are independent. This example explicitly pauses running playback or starts paused playback without changing the installed trajectory.
 
 ``` applescript
 tell application "LocationSimulator"
     set myMap to map view of first window
     tell myMap
-        set isAutoMoving to move automatically
-        set move automatically to (not isAutoMoving)
+        if playback state is playback playing then
+            pause movement
+        else
+            play movement
+        end if
     end tell
 end tell
 ```
 
 **Navigation**
 
-The following example shows you how to calculate and start a new navigation from the current location to a destination location. The program will wait until the navigation is finished.
+The following example calculates a route from the stable anchor, installs it, and waits until the route is discarded after completion. Pausing and resuming playback never discards the route.
 
 ``` applescript
 set destination to {37.3345976, -122.0265794}
@@ -113,43 +116,51 @@ tell application "LocationSimulator"
     tell myMap
         -- toggle the auto focus on and off to zoom in
         my toggleAutoFocus()
-        set myRoute to calculate route from current location to destination
-        follow route myRoute
+        set myRoute to calculate route from anchor location to destination
+        start navigation route myRoute
         my toggleAutoFocus()
 
         -- wait until we followed the route to the end
         -- if auto reverse is on this is an endless loop
-        repeat while follows route
+        repeat while movement trajectory is route trajectory
             delay 1.0
         end repeat
     end tell
 end tell
 ```
 
-**Request location change from user**
+**Relocate and start a route atomically**
 
-This last example asks the user to either teleport or navigate to a destination location. It waits until the user has selected an option. If a new navigation is started, it will also wait until the navigation is finished.
+Passing `relocating to` installs the route and relocates to its first coordinate as one state transition. This is useful for deterministic automation because no intermediate heading state is observable.
 
 ``` applescript
-set destination to {37.3345976, -122.0265794}
+set routeCoordinates to {{37.3305976, -122.0265794}, {37.3315976, -122.0265794}, {37.3325976, -122.0265794}}
 
 tell application "LocationSimulator"
     set myMap to map view of first window
     tell myMap
-        request location change to destination
-
-        -- wait until the user has interacted with the alert
-        repeat while shows user alert
-            delay 0.5
+        start navigation route routeCoordinates relocating to first item of routeCoordinates
+        repeat while movement trajectory is route trajectory
+            delay 0.25
         end repeat
+    end tell
+end tell
+```
 
-        -- wait until a possible navigation has started
-        delay 2.0
+**Inspect and test every movement dimension**
 
-        -- if the user started a navigation we wait until its finished
-        repeat while follows route
-            delay 0.5
-        end repeat
+The map exposes trajectory, playback, GPS uncertainty, scheduler activity, both location projections, route progress, command capabilities, and the last applied event. Tests can poll these properties without screenshots.
+
+``` applescript
+tell application "LocationSimulator"
+    set myMap to map view of first window
+    tell myMap
+        set GPS uncertainty enabled to true
+        set movementState to {movement trajectory, playback state, GPS uncertainty enabled}
+        set locations to {reported location, anchor location}
+        set routeState to {route coordinate index, route coordinate count, route progress}
+        set runtimeState to {scheduled activity, location change in progress, can play movement, can step movement, last event id}
+        return {movementState, locations, routeState, runtimeState}
     end tell
 end tell
 ```

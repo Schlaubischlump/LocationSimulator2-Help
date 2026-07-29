@@ -10,12 +10,12 @@ If you select a new coordinate, while you already set a current location you wil
 
 --- 
 
-**Pause a navigation**   
+**Pause or step a navigation**   
  
-To pause an existing navigation choose `Navigation` → `Toggle Automove` or press the `Space` key. The play / pause item in the lower right corner of the window will update accordingly to represent the current status.
+Press Space, long-press the movement button, or click the highlighted movement button to pause route playback without discarding the route. While paused, click the movement button or press Up or Down to advance exactly one route coordinate. Start playback again with Space or a long press.
 
 --- 
 
-**Stop a navigation**    
+**Cancel a navigation**    
 
-To stop a navigation without resetting the location you can select `Navigation` → `Stop Navigation` or click on the highlighted *walking person* circle. 
+To discard a route without resetting the simulated location, select `Navigation` → `Cancel Navigation`. The movement trajectory returns to heading-based movement and remains paused at the current stable location.

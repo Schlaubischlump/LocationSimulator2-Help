@@ -16,7 +16,11 @@ If you long press on a different point inside the map view, while you already se
 
 <img style="border: 1px solid lightgrey; border-radius: 6px;" src="images/teleport_or_navigate.png" alt="no device screen" width="50%"/>
 
-You can also manually change the location with the movement controls in the lower left corner of the map. The outer ring can be rotated to change the direction you are heading to. To move click on the inner circle, containing the *walking person* icon. You can also use the arrow keys ←, →, ↑, ↓ to move in a direction. If you long press on the *walking person* circle, it will turn blue to indicate that you started the auto movement. Your location will now be updated periodically. You can still change the heading while the location is updated. The ← and → arrow can also be used to change the heading while auto moving is active. This allows you to easily move without manually initiating every location change. If you click again on the *walking person* circle auto movement will stop.
+You can also change the location with the movement controls in the lower-right corner of the map. The outer ring sets the heading. Click the inner *walking person* button to advance a paused trajectory by one step; long-press it, or press Space, to start continuous playback. The button turns blue while playback is running. Clicking the highlighted button pauses playback without changing the heading or discarding an installed route.
+
+The arrow keys also step a paused trajectory. In Natural mode they point north, west, south, or east before stepping. In Traditional mode Up and Down step forward or backward, while Left and Right rotate the heading. During route navigation, the route supplies the direction, so only stepping and playback controls are available.
+
+The **Simulate GPS Uncertainty** preference is independent of playback. When enabled while a trajectory is paused, the reported coordinate occasionally varies around the stable movement location. This uncertainty never advances a route or adds to traveled distance.
 
 <img style="border: 1px solid lightgrey; border-radius: 6px;" src="images/move.png" alt="movement controls inactive" width="auto"/>
 <img style="border: 1px solid lightgrey; border-radius: 6px;" src="images/automove.png" alt="movement controls active" width="auto"/>
