@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -177,6 +178,60 @@ class HelpGeneratorTests(unittest.TestCase):
             output / "de.lproj" / "Help.help" / "guide" / "device.html"
         ).read_text(encoding="utf-8")
         self.assertIn("Im Skripteditor öffnen", german_html)
+
+    def test_useful_handler_examples_are_localized_and_exported(self) -> None:
+        source_root = Path(__file__).resolve().parents[1]
+        output = self.root / "output"
+
+        helpgen.build_localizations(source_root, output)
+
+        expected_handlers = {
+            "selectFirstDevice",
+            "waitForMap",
+            "firstMap",
+            "toggleSidebar",
+            "setDefaultLocation",
+            "rotateHeading",
+            "resetLocation",
+            "moveLocation",
+            "toggleAutoMove",
+            "toggleAutoReverse",
+            "toggleAutoFocus",
+            "waitForLocationChange",
+            "navigateTo",
+            "requestLocationChange",
+            "headingBetween",
+            "coordinateFrom",
+            "coordinatesFromGPX",
+            "updateLocationWithInterpolation",
+            "playGPX",
+        }
+
+        for identifier in ("en", "de"):
+            source = (
+                source_root
+                / f"{identifier}.lproj"
+                / "order-4-applescript"
+                / "topic-3-useful-handlers.md"
+            ).read_text(encoding="utf-8")
+            blocks = re.findall(r"``` applescript\n(.*?)\n```", source, flags=re.DOTALL)
+            self.assertEqual(len(blocks), 3)
+            combined_source = "\n".join(blocks)
+            self.assertEqual(
+                set(re.findall(r"^on ([A-Za-z][A-Za-z0-9]*)\(", combined_source, flags=re.MULTILINE)),
+                expected_handlers,
+            )
+            self.assertEqual(combined_source.count("\non run\n"), 3)
+            self.assertNotIn('tell application "LocationSimulator.app"', combined_source)
+            self.assertNotIn("«event", combined_source)
+            self.assertNotIn("«class", combined_source)
+
+            generated = output / f"{identifier}.lproj" / "Help.help" / "order-4-applescript"
+            navigation = json.loads((generated / "index.json").read_text(encoding="utf-8"))
+            self.assertEqual(navigation[-1], "topic-3-useful-handlers.html")
+            for index, block in enumerate(blocks, start=1):
+                exported = generated / "scripts" / f"topic-3-useful-handlers-{index}.applescript"
+                self.assertEqual(exported.read_text(encoding="utf-8"), f"{block}\n")
 
 
 if __name__ == "__main__":
