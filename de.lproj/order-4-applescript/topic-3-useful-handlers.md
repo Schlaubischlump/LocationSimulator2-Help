@@ -12,13 +12,13 @@
 
 Handler sind Funktionen, die in dem Skript definiert werden, das die Apps aufruft. Sie sind keine zusätzlichen Befehle in einem der App-Wörterbücher. Kopiere die benötigten Handler in dein Skript. Wenn du einen Handler innerhalb eines `tell application`-Blocks aufrufst, stelle seinem Namen `my` voran, damit AppleScript den Aufruf an dein Skript statt an die App sendet.
 
-Die folgenden Handler sind moderne Entsprechungen der Hilfsfunktionen aus der ursprünglichen AppKit-Version. Aktionen für sichtbare Fenster verwenden jetzt LocationSimulator; direkte Gerätesteuerung, Koordinatenberechnungen und GPX-Verarbeitung verwenden LocationSpoofer.
+Aktionen für sichtbare Fenster verwenden LocationSimulator; direkte Gerätesteuerung, Koordinatenberechnungen und GPX-Verarbeitung verwenden LocationSpoofer.
 
 ## Sichtbare UI-Aktionen wiederverwenden
 
 Diese Handler bedienen das erste LocationSimulator-Fenster. `firstMap` wählt bei Bedarf das erste verfügbare Gerät aus; `waitForMap` wartet, bis die Vorbereitung eines physischen Geräts abgeschlossen ist, bevor die sichtbare Karte zurückgegeben wird.
 
-`moveLocation` akzeptiert `"up"`, `"right"`, `"down"` oder `"left"`. Übergib `missing value`, um die aktuelle Ausrichtung beizubehalten. `toggleAutoMove` verwendet jetzt die semantischen Wiedergabebefehle, statt die alte Eigenschaft `auto moving` zu ändern.
+`moveLocation` akzeptiert `"up"`, `"right"`, `"down"` oder `"left"`. Übergib `missing value`, um die aktuelle Ausrichtung beizubehalten. `toggleAutoMove` verwendet die semantischen Wiedergabebefehle.
 
 ``` applescript
 on selectFirstDevice()
@@ -140,7 +140,7 @@ on run
 end run
 ```
 
-Die Handler zum Versetzen und Zurücksetzen folgen dem sichtbaren UI-Pfad. Daher berücksichtigen sie die Bestätigungseinstellungen von LocationSimulator und können einen Hinweis anzeigen.
+`setDefaultLocation` verwendet `relocate` für eine sofortige Änderung ohne UI. Der Handler zum Zurücksetzen folgt dem sichtbaren UI-Pfad, berücksichtigt die Bestätigungseinstellung von LocationSimulator und kann einen Hinweis anzeigen.
 
 ## Navigation und Bestätigungen wiederverwenden
 
@@ -248,7 +248,7 @@ on requestLocationChange(destination)
         set previousAutoReverse to navigate back automatically of targetMap
         set startingEventID to last event id of targetMap
         set navigate back automatically of targetMap to false
-        relocate targetMap to destination
+        tell targetMap to request relocate to destination
     end tell
 
     try
@@ -276,7 +276,7 @@ end run
 
 `headingBetween` berechnet die anfängliche Kompassrichtung von einer Koordinate zu einer anderen. `coordinateFrom` gibt eine ungefähre Koordinate zurück, die eine bestimmte Anzahl Meter entlang einer Richtung liegt. `coordinatesFromGPX` fasst alle Wegpunkte, Routenpunkte und Trackpunkte in Dokumentreihenfolge zusammen.
 
-`updateLocationWithInterpolation` portiert den alten Handler zum geradlinigen, schrittweisen Versetzen. Seine Schrittlänge wird in Metern und seine Pause in Sekunden angegeben. `playGPX` wendet diesen Handler auf jede Koordinate einer GPX-Datei an und schließt das geladene Dokument immer. Dadurch entstehen ausdrückliche Versetzungen entlang gerader Linien. Verwende für normale Routen bevorzugt den eingebauten Befehl `start navigation`; dieser verwaltet Interpolation, Pause/Wiedergabe, Geschwindigkeit und Fortschritt selbst.
+`updateLocationWithInterpolation` führt ein schrittweises Versetzen entlang einer geraden Linie aus. Seine Schrittlänge wird in Metern und seine Pause in Sekunden angegeben. `playGPX` wendet diesen Handler auf jede Koordinate einer GPX-Datei an und schließt das geladene Dokument immer. Dadurch entstehen ausdrückliche Versetzungen entlang gerader Linien. Verwende für normale Routen bevorzugt den eingebauten Befehl `start navigation`; dieser verwaltet Interpolation, Pause/Wiedergabe, Geschwindigkeit und Fortschritt selbst.
 
 ``` applescript
 on headingBetween(startCoordinate, endCoordinate)

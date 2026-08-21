@@ -119,6 +119,9 @@ tell application "LocationSpoofer"
     repeat while playback state of simulation is playback playing
         delay 0.5
     end repeat
+
+    -- Nur die zurückgelegte Strecke löschen; Route und Standort beibehalten.
+    reset traveled distance simulation
 end tell
 ```
 

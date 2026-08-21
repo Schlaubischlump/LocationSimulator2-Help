@@ -12,13 +12,13 @@
 
 Handlers are functions defined by the script that calls the applications; they are not additional commands in either application dictionary. Copy the handlers you need into your script. When calling one from inside a `tell application` block, prefix its name with `my` so AppleScript sends the call to your script instead of the application.
 
-The handlers below are modern equivalents of helpers from the original AppKit version. Visible-window operations now use LocationSimulator, while direct device control, coordinate math, and GPX parsing use LocationSpoofer.
+Visible-window operations use LocationSimulator, while direct device control, coordinate math, and GPX parsing use LocationSpoofer.
 
 ## Reuse visible UI actions
 
 These handlers operate on the first LocationSimulator window. `firstMap` selects the first available device when necessary, while `waitForMap` waits for physical-device preparation to finish before returning the visible map.
 
-`moveLocation` accepts `"up"`, `"right"`, `"down"`, or `"left"`. Pass `missing value` to keep the current heading. `toggleAutoMove` now uses the semantic playback commands instead of changing the old `auto moving` property.
+`moveLocation` accepts `"up"`, `"right"`, `"down"`, or `"left"`. Pass `missing value` to keep the current heading. `toggleAutoMove` uses the semantic playback commands.
 
 ``` applescript
 on selectFirstDevice()
@@ -140,7 +140,7 @@ on run
 end run
 ```
 
-The relocation and reset handlers follow the visible UI path. They therefore respect LocationSimulator’s confirmation preferences and may show an alert.
+`setDefaultLocation` uses `relocate` for an immediate change without UI. The reset handler follows the visible UI path, respects LocationSimulator’s confirmation preference, and may show an alert.
 
 ## Reuse navigation and confirmation handling
 
@@ -247,7 +247,7 @@ on requestLocationChange(destination)
         set previousAutoReverse to navigate back automatically of targetMap
         set startingEventID to last event id of targetMap
         set navigate back automatically of targetMap to false
-        relocate targetMap to destination
+        tell targetMap to request relocate to destination
     end tell
 
     try
@@ -275,7 +275,7 @@ end run
 
 `headingBetween` calculates the initial compass bearing from one coordinate to another. `coordinateFrom` returns an approximate coordinate a given number of metres along a bearing. `coordinatesFromGPX` flattens all waypoints, route points, and track points in document order.
 
-`updateLocationWithInterpolation` ports the old straight-line, paced relocation helper. Its step length is in metres and its pause is in seconds. `playGPX` applies that helper to every coordinate in a GPX file and always closes the loaded document. This produces explicit relocations along straight lines. For normal routes, prefer the built-in `start navigation` command, which owns interpolation, pause/play state, speed, and progress tracking.
+`updateLocationWithInterpolation` performs paced relocation along a straight line. Its step length is in metres and its pause is in seconds. `playGPX` applies that helper to every coordinate in a GPX file and always closes the loaded document. This produces explicit relocations along straight lines. For normal routes, prefer the built-in `start navigation` command, which owns interpolation, pause/play state, speed, and progress tracking.
 
 ``` applescript
 on headingBetween(startCoordinate, endCoordinate)

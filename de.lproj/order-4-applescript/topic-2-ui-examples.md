@@ -57,15 +57,15 @@ tell application "LocationSimulator"
 end tell
 ```
 
-## Über die Benutzeroberfläche versetzen und zurücksetzen
+## Versetzen oder eine Kartenaktion auswählen
 
-Diese Aktionen berücksichtigen die Bestätigungseinstellungen von LocationSimulator. Wenn die Bestätigung aktiviert ist, zeigt der Befehl sie an, anstatt sie zu umgehen.
+`relocate` versetzt sofort, ohne UI anzuzeigen. `request relocate` zeigt dieselben Aktionen zum Teleportieren oder Navigieren wie ein langer Druck auf die Karte an; die Auswahl „Standort festlegen“ berücksichtigt anschließend die Bestätigungseinstellung.
 
 ``` applescript
 tell application "LocationSimulator"
     tell map view of first window
         -- Koordinaten verwenden die Reihenfolge {Breitengrad, Längengrad}.
-        relocate to {37.3305976, -122.0265794}
+        request relocate to {37.3305976, -122.0265794}
 
         -- Den simulierten Standort zwei Sekunden aktiv lassen.
         delay 2
@@ -148,6 +148,16 @@ tell application "LocationSimulator"
         -- Alle vier Listen im Ergebnisbereich des Skripteditors anzeigen.
         return {movementState, locations, routeState, runtimeState}
     end tell
+end tell
+```
+
+## Angezeigte zurückgelegte Strecke zurücksetzen
+
+Das Zurücksetzen des Zählers ändert weder den simulierten Standort noch Route, Wiedergabestatus, Richtung oder Geschwindigkeit.
+
+``` applescript
+tell application "LocationSimulator"
+    reset traveled distance (map view of first window)
 end tell
 ```
 

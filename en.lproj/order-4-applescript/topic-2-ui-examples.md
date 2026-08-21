@@ -57,15 +57,15 @@ tell application "LocationSimulator"
 end tell
 ```
 
-## Relocate and reset through the UI
+## Relocate or choose a map action
 
-These actions respect the LocationSimulator confirmation preferences. If confirmation is enabled, the command presents the confirmation instead of bypassing it.
+`relocate` moves immediately without presenting UI. `request relocate` presents the same Teleport-or-Navigate actions as a long press on the map; choosing Set Location then respects the confirmation preference.
 
 ``` applescript
 tell application "LocationSimulator"
     tell map view of first window
         -- Coordinates use the order {latitude, longitude}.
-        relocate to {37.3305976, -122.0265794}
+        request relocate to {37.3305976, -122.0265794}
 
         -- Leave the simulated location active for two seconds.
         delay 2
@@ -148,6 +148,16 @@ tell application "LocationSimulator"
         -- Show all four lists in Script Editor's Result area.
         return {movementState, locations, routeState, runtimeState}
     end tell
+end tell
+```
+
+## Reset displayed traveled distance
+
+Resetting the counter does not change the simulated location, route, playback state, heading, or speed.
+
+``` applescript
+tell application "LocationSimulator"
+    reset traveled distance (map view of first window)
 end tell
 ```
 

@@ -119,6 +119,9 @@ tell application "LocationSpoofer"
     repeat while playback state of simulation is playback playing
         delay 0.5
     end repeat
+
+    -- Clear only the accumulated distance; keep the finished route and location.
+    reset traveled distance simulation
 end tell
 ```
 
