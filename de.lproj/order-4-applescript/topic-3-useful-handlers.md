@@ -113,14 +113,20 @@ on toggleAutoMove()
     end tell
 end toggleAutoMove
 
-on toggleAutoReverse()
+on cycleRouteRepeatMode()
     tell application "LocationSimulator"
         set targetMap to my firstMap()
-        set navigate back automatically of targetMap to ¬
-            not (navigate back automatically of targetMap)
-        return navigate back automatically of targetMap
+        set currentMode to route repeat mode of targetMap
+        if currentMode is off then
+            set route repeat mode of targetMap to loop
+        else if currentMode is loop then
+            set route repeat mode of targetMap to autoreverse
+        else
+            set route repeat mode of targetMap to off
+        end if
+        return route repeat mode of targetMap
     end tell
-end toggleAutoReverse
+end cycleRouteRepeatMode
 
 on toggleAutoFocus()
     tell application "LocationSimulator"
@@ -146,7 +152,7 @@ end run
 
 `navigateTo` ordnet das in der UI ausgewählte Gerät über seine artpräfixierte `id` dem LocationSpoofer-Gerät zu, berechnet eine Route mit dem im Fenster gewählten Bewegungstyp und startet sie auf der sichtbaren Karte. `requestLocationChange` zeigt die normale Auswahl von LocationSimulator zum Versetzen an und wartet, bis das daraus resultierende Teleportieren oder Navigieren abgeschlossen ist.
 
-Beide Handler deaktivieren die automatische Rückkehr vorübergehend, damit ihre Warteschleifen enden können, und stellen anschließend die vorherige Einstellung wieder her.
+Beide Handler deaktivieren die Routenwiederholung vorübergehend, damit ihre Warteschleifen enden können, und stellen anschließend die vorherige Einstellung wieder her.
 
 ``` applescript
 on waitForMap(timeoutSeconds)
@@ -213,9 +219,9 @@ on navigateTo(destination)
             error "Lege zuerst einen simulierten Startort fest."
         set selectedDeviceID to id of selected device of targetMap
         set movementProfile to movement type of first window
-        set previousAutoReverse to navigate back automatically of targetMap
+        set previousRepeatMode to route repeat mode of targetMap
         set startingEventID to last event id of targetMap
-        set navigate back automatically of targetMap to false
+        set route repeat mode of targetMap to off
         set focus automatically of targetMap to true
     end tell
 
@@ -233,21 +239,21 @@ on navigateTo(destination)
         my waitForLocationChange(targetMap, startingEventID)
     on error errorMessage number errorNumber
         tell application "LocationSimulator" to ¬
-            set navigate back automatically of targetMap to previousAutoReverse
+            set route repeat mode of targetMap to previousRepeatMode
         error errorMessage number errorNumber
     end try
 
     tell application "LocationSimulator" to ¬
-        set navigate back automatically of targetMap to previousAutoReverse
+        set route repeat mode of targetMap to previousRepeatMode
     return routeCoordinates
 end navigateTo
 
 on requestLocationChange(destination)
     tell application "LocationSimulator"
         set targetMap to my firstMap()
-        set previousAutoReverse to navigate back automatically of targetMap
+        set previousRepeatMode to route repeat mode of targetMap
         set startingEventID to last event id of targetMap
-        set navigate back automatically of targetMap to false
+        set route repeat mode of targetMap to off
         tell targetMap to request relocate to destination
     end tell
 
@@ -255,12 +261,12 @@ on requestLocationChange(destination)
         my waitForLocationChange(targetMap, startingEventID)
     on error errorMessage number errorNumber
         tell application "LocationSimulator" to ¬
-            set navigate back automatically of targetMap to previousAutoReverse
+            set route repeat mode of targetMap to previousRepeatMode
         error errorMessage number errorNumber
     end try
 
     tell application "LocationSimulator" to ¬
-        set navigate back automatically of targetMap to previousAutoReverse
+        set route repeat mode of targetMap to previousRepeatMode
 end requestLocationChange
 
 on run

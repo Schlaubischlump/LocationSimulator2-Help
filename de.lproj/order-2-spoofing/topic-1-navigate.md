@@ -33,3 +33,13 @@ Die Route gibt ihre Richtung selbst vor. Deshalb ist der Richtungsring während 
 Wähle **Navigation › Navigation abbrechen**, um die Route zu verwerfen und die aktuelle simulierte Koordinate beizubehalten. Die Bewegungssteuerung kehrt pausiert in den Richtungsmodus zurück.
 
 **Standort zurücksetzen** verhält sich anders: Dabei werden sowohl die Route als auch die simulierte Koordinate entfernt.
+
+## Eine Route wiederholen
+
+Klicke auf die Schaltfläche zur Routenwiederholung, um zwischen **Aus**, **Schleife** und **Automatisch umkehren** zu wechseln. Du kannst den Modus auch unter **Navigation › Routenwiederholung** auswählen. Schleife und Automatisch umkehren heben die Schaltfläche hervor.
+
+- **Aus** beendet die Navigation am Ziel.
+- **Schleife** springt zum Anfang zurück und folgt der Route erneut. Der Sprung zählt nicht zur zurückgelegten Strecke.
+- **Automatisch umkehren** folgt der Route vom Ziel zurück und kehrt an jedem Endpunkt erneut um.
+
+Pausierte Navigation bleibt bei der Wiederholung pausiert; laufende Wiedergabe läuft weiter. Leere Routen und Routen ohne Bewegung werden beendet.

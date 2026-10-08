@@ -33,3 +33,13 @@ The route supplies its own direction, so the heading ring is unavailable during 
 Choose **Navigation › Cancel Navigation** to discard the route while keeping the current simulated coordinate. The movement controls return to heading mode and remain paused.
 
 **Reset Location** is different: it removes both the route and the simulated coordinate.
+
+## Repeat a route
+
+Click the route repetition button to cycle through **Off**, **Loop**, and **Autoreverse**, or select a mode under **Navigation › Route Repeat Mode**. Loop and Autoreverse highlight the toolbar button.
+
+- **Off** ends navigation at the destination.
+- **Loop** jumps back to the beginning and follows the route again. The jump does not add to traveled distance.
+- **Autoreverse** follows the route back from the destination and reverses again at each endpoint.
+
+Paused navigation stays paused when repeating; continuous playback keeps running. Empty routes and routes with no movement stop.

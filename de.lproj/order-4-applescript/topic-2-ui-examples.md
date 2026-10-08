@@ -92,8 +92,8 @@ tell application "LocationSimulator"
         set selectedDeviceID to id of selected device
         set startCoordinate to anchor location
 
-        -- Die automatische Umkehr ist in LocationSimulator eine sichtbare Kartensteuerung.
-        set navigate back automatically to false
+        -- Die Routenwiederholung ist in LocationSimulator eine sichtbare Kartensteuerung.
+        set route repeat mode to off
     end tell
 end tell
 

@@ -96,8 +96,8 @@ tell application "LocationSpoofer"
     -- Use the location simulation belonging to the first connected device.
     set simulation to location simulation of first device
 
-    -- Autoreverse belongs to this device's simulation, not to a global setting.
-    set navigate back automatically of simulation to true
+    -- Route repetition belongs to this device's simulation.
+    set route repeat mode of simulation to autoreverse
 
     -- Give the two coordinates clear names so the starting point can be reused.
     set startCoordinate to {48.1372, 11.5756}

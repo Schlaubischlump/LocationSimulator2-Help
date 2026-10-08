@@ -92,8 +92,8 @@ tell application "LocationSimulator"
         set selectedDeviceID to id of selected device
         set startCoordinate to anchor location
 
-        -- Autoreverse is a visible map control in LocationSimulator.
-        set navigate back automatically to false
+        -- Route repetition is a visible map control in LocationSimulator.
+        set route repeat mode to off
     end tell
 end tell
 

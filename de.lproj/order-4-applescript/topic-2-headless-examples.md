@@ -96,8 +96,8 @@ tell application "LocationSpoofer"
     -- Die Standortsimulation des ersten verbundenen Geräts verwenden.
     set simulation to location simulation of first device
 
-    -- Die automatische Umkehr gehört zu dieser Gerätesimulation, nicht zu einer globalen Einstellung.
-    set navigate back automatically of simulation to true
+    -- Die Routenwiederholung gehört zu dieser Gerätesimulation.
+    set route repeat mode of simulation to autoreverse
 
     -- Den beiden Koordinaten eindeutige Namen geben, damit der Start wiederverwendet werden kann.
     set startCoordinate to {48.1372, 11.5756}

@@ -195,7 +195,7 @@ class HelpGeneratorTests(unittest.TestCase):
             "resetLocation",
             "moveLocation",
             "toggleAutoMove",
-            "toggleAutoReverse",
+            "cycleRouteRepeatMode",
             "toggleAutoFocus",
             "waitForLocationChange",
             "navigateTo",
