@@ -36,7 +36,7 @@ LocationSimulator verwendet pro Paket einen gemeinsamen Download. Lädt die Ger�
 
 Eine bereits geöffnete Einstellungsseite zeigt den Fortschritt eines durch die Gerätevorbereitung gestarteten Downloads nicht automatisch an. Sie aktualisiert ihre Liste auch nicht automatisch, wenn dieser Download endet. Mit **Laden** kannst du einem laufenden Download folgen und seinen Fortschritt anzeigen. Beim erneuten Öffnen des Bereichs wird die Bibliothek neu geladen.
 
-LocationSimulator aktualisiert den Katalog regelmäßig und behält eine gültige zwischengespeicherte Kopie für die Offlineverwendung. Fehlt Cryptex in einem älteren Katalog, ergänzt die App den Eintrag aus dem mitgelieferten Katalog. Ist ein benötigtes Paket nicht verfügbar, verwende **Image manuell hinzufügen …**.
+LocationSimulator aktualisiert den Katalog regelmäßig und behält eine gültige zwischengespeicherte Kopie für die Offlineverwendung. Ist ein benötigtes Paket nicht verfügbar, verwende **Image manuell hinzufügen …**.
 
 ## Image manuell importieren
 

@@ -36,7 +36,7 @@ LocationSimulator uses one download job per bundle. If device preparation is alr
 
 An already-open settings page does not automatically show progress for downloads started by device preparation or refresh its list when those downloads finish. Choosing **Get** joins an active job and shows its progress; reopening the pane reloads the library.
 
-LocationSimulator periodically refreshes the catalog and keeps a valid cached copy for offline use. Older catalogs that omit Cryptex are supplemented by the bundled Cryptex entry. If a required bundle is unavailable, use **Add Image Manually…**.
+LocationSimulator periodically refreshes the catalog and keeps a valid cached copy for offline use. If a required bundle is unavailable, use **Add Image Manually…**.
 
 ## Import an image manually
 
