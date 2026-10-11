@@ -155,3 +155,45 @@ tell application "LocationSpoofer"
 	close gpx gpxDocument
 end tell
 ```
+
+## Install a Cryptex developer image
+
+Use an unpacked Apple Restore directory or a downloaded Cryptex directory whose
+manifest points to all four assets. Replace the example path with your own
+bundle. Keep the physical device connected and enable Developer Mode before
+running the script. This example selects the first physical device; use its ID
+instead when several devices are connected.
+
+``` applescript
+tell application "LocationSpoofer"
+    set targetDevice to first device whose device kind is physical device
+    pair device targetDevice
+    if developer mode enabled of targetDevice is false then
+        error "Enable Developer Mode on the device before installing the image."
+    end if
+
+    -- Reuse a developer image already installed on the device.
+    if developer image mounted of targetDevice is false then
+        mount cryptex developer image targetDevice restore directory ¬
+            (POSIX file "/path/to/Xcode_iOS_DDI_Cryptex")
+    end if
+    log (get developer image mounted of targetDevice)
+end tell
+```
+
+The command validates the bundle, obtains the device-specific signing ticket,
+and installs the DDI through the device’s Cryptex service. It requires that
+service to be available; it does not convert a Personalized bundle into Cryptex.
+The normalized download contains `BuildManifest.plist`, `Image.dmg`,
+`Image.dmg.trustcache`, `Image.dmg.cryptex_info`, and `Image.dmg.root_hash`.
+
+`developer image mounted` recognizes both modern installation mechanisms.
+`unmount developer image targetDevice` removes the active developer image
+through the appropriate service; it does not delete downloaded library files.
+The example reuses an existing image rather than replacing it. To deliberately
+replace it, remove it first and then run the installation command with a
+complete compatible bundle.
+
+LocationSimulator’s AppleScript dictionary controls its visible UI. Direct
+image installation belongs to LocationSpoofer. See [Prepare a physical
+device](../order-1-get-started/topic-2-developerdiskimage.html) for automatic setup.

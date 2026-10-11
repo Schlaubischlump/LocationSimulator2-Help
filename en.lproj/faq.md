@@ -37,7 +37,7 @@ Connect a physical device over USB, unlock it, and accept any trust prompt. Runn
 <summary>Why are the map controls disabled?</summary>
 <div class="faq-answer">
 
-A selected physical device may still be pairing, enabling Developer Mode, downloading a developer image, or mounting it. Wait for the progress indicator beside the device to finish. If preparation stops, open **Device Setup** with the information button or choose **Refresh and Retry** in the mount alert. See [Prepare a physical device](order-1-get-started/topic-2-developerdiskimage.html).
+A selected physical device may still be pairing, waiting for Developer Mode, downloading a developer image, or installing it. The sidebar shows download progress followed by installation activity. Wait for preparation to finish. If preparation stops, open **Device Setup** with the information button or choose **Refresh and Retry** in the mount alert. See [Prepare a physical device](order-1-get-started/topic-2-developerdiskimage.html).
 
 </div>
 </details>
@@ -46,7 +46,25 @@ A selected physical device may still be pairing, enabling Developer Mode, downlo
 <summary>Which developer image does my device need?</summary>
 <div class="faq-answer">
 
-LocationSimulator chooses automatically. Older system generations use a legacy `DeveloperDiskImage.dmg` and signature; newer generations use a personalized image, trust cache, and build manifest. Manage downloads and manual imports in [Developer Images settings](order-3-preferences/topic-3-developer-images.html).
+LocationSimulator chooses automatically. iOS before 17 uses a legacy image and signature. iOS 17–26 uses a personalized image, trust cache, and build manifest. On iOS 27 and later, the app prefers Cryptex when the device exposes its service; this format also requires a Cryptex info plist and volume root hash. An existing compatible image on the device can be reused regardless of which modern format the app would download. Manage downloads and manual imports in [Developer Images settings](order-3-preferences/topic-3-developer-images.html).
+
+</div>
+</details>
+
+<details>
+<summary>Does “Installed” in Developer Images settings mean the image is active on my device?</summary>
+<div class="faq-answer">
+
+No. It means the complete bundle is stored in LocationSimulator’s local library. **Get** downloads those files; device preparation installs them on the physical device when needed. Cryptex and Personalized can coexist in the library. Deleting a local entry does not remove the active device image. See [Developer Images settings](order-3-preferences/topic-3-developer-images.html).
+
+</div>
+</details>
+
+<details>
+<summary>What does Refresh and Retry replace?</summary>
+<div class="faq-answer">
+
+It downloads and validates fresh compatible files, then removes the active developer image from the physical device and installs the refreshed bundle. If the download fails, the active image remains untouched. See [Prepare a physical device](order-1-get-started/topic-2-developerdiskimage.html).
 
 </div>
 </details>

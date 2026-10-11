@@ -13,7 +13,7 @@ Bevor LocationSimulator Standorte an ein physisches Gerät senden kann, muss das
 
 ## Automatische Vorbereitung
 
-Wähle das physische Gerät in der Seitenleiste aus. LocationSimulator prüft die Betriebssystemversion und den aktuellen Einbindungsstatus. Anschließend verwendet die App ein installiertes Entwickler-Image oder lädt ein passendes Image. Während eines Downloads ersetzt eine kreisförmige Fortschrittsanzeige das Gerätesymbol. Kartenbefehle bleiben bis zum erfolgreichen Abschluss deaktiviert.
+Wähle das physische Gerät in der Seitenleiste aus. LocationSimulator prüft die Geräteinformationen, verfügbaren Dienste und den aktuellen Installationsstatus. Ist auf dem Gerät bereits ein Entwickler-Image vorhanden, verwendet die App dieses weiter. Andernfalls nutzt sie zwischengespeicherte Dateien oder lädt ein passendes Paket. Während eines Downloads ersetzt eine kreisförmige Fortschrittsanzeige das Gerätesymbol. Während der Personalisierung und Installation zeigt die Seitenleiste einen Aktivitätsindikator. Kartenbefehle bleiben bis zum erfolgreichen Abschluss deaktiviert.
 
 <figure class="help-figure">
 <img src="images/download_devdiskimage.png" alt="Downloadfortschritt eines Entwickler-Images neben einem ausgewählten physischen Gerät">
@@ -24,6 +24,9 @@ LocationSimulator wählt das vom Gerät benötigte Image-Format:
 
 - **Klassische Images** verwenden `DeveloperDiskImage.dmg` und `DeveloperDiskImage.dmg.signature`.
 - **Personalisierte Images** verwenden `Image.dmg`, `Image.dmg.trustcache` und `BuildManifest.plist`.
+- **Cryptex-Images** benötigen zusätzlich `Image.dmg.cryptex_info` und `Image.dmg.root_hash`.
+
+Vor iOS 17 verwendet die App klassische Images. iOS 17–26 verwendet personalisierte Images. Ab iOS 27 bevorzugt die App Cryptex, wenn das Gerät den Dienst bereitstellt; andernfalls verwendet sie ein personalisiertes Image. Ein bereits von Xcode oder einem anderen Werkzeug installiertes kompatibles Image kann ebenfalls weiterverwendet werden.
 
 Normalerweise musst du nicht zwischen diesen Formaten wählen. Öffne die [Einstellungen für Entwickler-Images](../order-3-preferences/topic-3-developer-images.html) nur, wenn kein automatischer Download verfügbar ist oder du ein beschädigtes Image ersetzen musst.
 
@@ -45,7 +48,7 @@ Der Entwicklermodus ist ab iOS 16 erforderlich. Lass das Gerät entsperrt und be
 
 ## Wenn ein Image nicht eingebunden werden kann
 
-Wähle im Fehlerdialog **Aktualisieren und erneut versuchen**. LocationSimulator aktualisiert die Geräteinformationen und versucht die Vorbereitung erneut.
+Wähle im Fehlerdialog **Aktualisieren und erneut versuchen**. LocationSimulator lädt und prüft neue kompatible Dateien. Anschließend entfernt die App das aktive Entwickler-Image vom Gerät und installiert das neue Paket. Schlägt der Download fehl, bleibt das aktive Image auf dem Gerät erhalten.
 
 <figure class="help-figure">
 <img src="images/developer_image_error.png" alt="Fehlerdialog für ein Entwickler-Image mit Aktualisieren und erneut versuchen">

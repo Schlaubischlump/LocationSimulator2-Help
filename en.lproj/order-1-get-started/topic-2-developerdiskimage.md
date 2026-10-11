@@ -13,7 +13,7 @@ Before LocationSimulator can send locations to a physical device, the device mus
 
 ## Automatic preparation
 
-Select the physical device in the sidebar. LocationSimulator checks its operating-system version and existing mount state, then uses an installed developer image or downloads a compatible one. A circular progress indicator replaces the device icon during a download, and map commands stay unavailable until preparation succeeds.
+Select the physical device in the sidebar. LocationSimulator checks the device information, available services, and existing image installation. If the device already has a developer image, it reuses it; otherwise, the app uses cached files or downloads a compatible bundle. A circular progress indicator replaces the device icon during a download and shows preparation activity while the image is installed, and map commands stay unavailable until preparation succeeds.
 
 <figure class="help-figure">
 <img src="images/download_devdiskimage.png" alt="Developer image download progress beside a selected physical device">
@@ -24,8 +24,11 @@ LocationSimulator chooses the image format required by the device:
 
 - **Legacy images** use `DeveloperDiskImage.dmg` and `DeveloperDiskImage.dmg.signature`.
 - **Personalized images** use `Image.dmg`, `Image.dmg.trustcache`, and `BuildManifest.plist`.
+- **Cryptex images** also include `Image.dmg.cryptex_info` and `Image.dmg.root_hash`. LocationSimulator prefers this format on iOS 27 and later when the device exposes the Cryptex service.
 
-You normally do not need to choose between them. Use [Developer Images settings](../order-3-preferences/topic-3-developer-images.html) only when an automatic download is unavailable or you need to replace a damaged image.
+On iOS before 17, the app uses Legacy. iOS 17–26 uses Personalized. On iOS 27 and later, the app prefers Cryptex when the device exposes its service; otherwise, it uses Personalized. An existing compatible image installed by Xcode or another tool can also be reused.
+
+You normally do not need to choose between these formats. Use [Developer Images settings](../order-3-preferences/topic-3-developer-images.html) only when an automatic download is unavailable or you need to replace a damaged image.
 
 ## Manual Device Setup
 
@@ -45,7 +48,7 @@ Developer Mode is required by iOS 16 and later. Keep the device unlocked and res
 
 ## If an image cannot be mounted
 
-Choose **Refresh and Retry** in the mount error alert. LocationSimulator refreshes its device information and attempts preparation again.
+Choose **Refresh and Retry** in the mount error alert. LocationSimulator downloads and validates fresh compatible files, then removes the active developer image and installs the refreshed payload. If the download fails, the active image remains on the device.
 
 <figure class="help-figure">
 <img src="images/developer_image_error.png" alt="Could Not Mount Developer Image alert with Refresh and Retry">

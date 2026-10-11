@@ -155,3 +155,49 @@ tell application "LocationSpoofer"
 	close gpx gpxDocument
 end tell
 ```
+
+## Cryptex-Entwickler-Image installieren
+
+Verwende ein entpacktes Apple-Restore-Verzeichnis oder ein heruntergeladenes
+Cryptex-Verzeichnis, dessen Manifest auf alle vier Dateien verweist. Ersetze den
+Beispielpfad durch den Pfad zu deinem Paket. Lass das physische Gerät verbunden
+und aktiviere den Entwicklermodus vor dem Ausführen des Skripts. Dieses Beispiel
+wählt das erste physische Gerät aus. Verwende stattdessen dessen ID, wenn mehrere
+Geräte verbunden sind.
+
+``` applescript
+tell application "LocationSpoofer"
+    set targetDevice to first device whose device kind is physical device
+    pair device targetDevice
+    if developer mode enabled of targetDevice is false then
+        error "Aktiviere vor der Installation den Entwicklermodus auf dem Gerät."
+    end if
+
+    -- Ein bereits auf dem Gerät installiertes Entwickler-Image weiterverwenden.
+    if developer image mounted of targetDevice is false then
+        mount cryptex developer image targetDevice restore directory ¬
+            (POSIX file "/path/to/Xcode_iOS_DDI_Cryptex")
+    end if
+    log (get developer image mounted of targetDevice)
+end tell
+```
+
+Der Befehl prüft das Paket, fordert das gerätespezifische Signaturticket an und
+installiert das DDI über den Cryptex-Dienst des Geräts. Der Dienst muss verfügbar
+sein. Ein personalisiertes Paket wird dabei nicht in Cryptex umgewandelt. Ein
+Paket mit den vereinheitlichten Downloadnamen enthält `BuildManifest.plist`,
+`Image.dmg`, `Image.dmg.trustcache`, `Image.dmg.cryptex_info` und
+`Image.dmg.root_hash`.
+
+`developer image mounted` erkennt beide modernen Installationsverfahren.
+`unmount developer image targetDevice` entfernt das aktive Entwickler-Image über
+den passenden Dienst. Heruntergeladene Bibliotheksdateien werden dabei nicht
+gelöscht. Das Beispiel verwendet ein vorhandenes Image weiter, anstatt es zu
+ersetzen. Wenn du es gezielt ersetzen möchtest, entferne es zuerst und führe
+den Installationsbefehl anschließend mit einem vollständigen kompatiblen Paket
+aus.
+
+Das AppleScript-Wörterbuch von LocationSimulator steuert dessen sichtbare
+Benutzeroberfläche. Die direkte Image-Installation gehört zu LocationSpoofer.
+Die automatische Einrichtung wird unter [Physisches Gerät
+vorbereiten](../order-1-get-started/topic-2-developerdiskimage.html) beschrieben.

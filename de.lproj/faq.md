@@ -37,7 +37,7 @@ Verbinde ein physisches Gerät über USB, entsperre es und bestätige gegebenenf
 <summary>Warum sind die Kartensteuerungen deaktiviert?</summary>
 <div class="faq-answer">
 
-Das ausgewählte physische Gerät wird möglicherweise noch gekoppelt, aktiviert den Entwicklermodus, lädt ein Entwickler-Image oder bindet es ein. Warte, bis die Fortschrittsanzeige neben dem Gerät verschwindet. Wenn die Vorbereitung anhält, öffne über die Informationstaste die **Geräteeinrichtung** oder wähle im Fehlerdialog **Aktualisieren und erneut versuchen**. Weitere Informationen findest du unter [Physisches Gerät vorbereiten](order-1-get-started/topic-2-developerdiskimage.html).
+Das ausgewählte physische Gerät wird möglicherweise noch gekoppelt, wartet auf den Entwicklermodus oder lädt beziehungsweise installiert ein Entwickler-Image. Die Seitenleiste zeigt zunächst den Downloadfortschritt und anschließend die Installationsaktivität an. Warte, bis die Vorbereitung abgeschlossen ist. Wenn die Vorbereitung anhält, öffne über die Informationstaste die **Geräteeinrichtung** oder wähle im Fehlerdialog **Aktualisieren und erneut versuchen**. Weitere Informationen findest du unter [Physisches Gerät vorbereiten](order-1-get-started/topic-2-developerdiskimage.html).
 
 </div>
 </details>
@@ -46,7 +46,25 @@ Das ausgewählte physische Gerät wird möglicherweise noch gekoppelt, aktiviert
 <summary>Welches Entwickler-Image benötigt mein Gerät?</summary>
 <div class="faq-answer">
 
-LocationSimulator trifft die Auswahl automatisch. Ältere Systemgenerationen verwenden ein klassisches `DeveloperDiskImage.dmg` mit Signatur. Neuere Generationen verwenden ein personalisiertes Image, einen Trustcache und ein Build-Manifest. Downloads und manuelle Importe verwaltest du in den [Einstellungen für Entwickler-Images](order-3-preferences/topic-3-developer-images.html).
+LocationSimulator trifft die Auswahl automatisch. Vor iOS 17 wird ein klassisches Image mit Signatur verwendet. iOS 17–26 verwendet ein personalisiertes Image, einen Trustcache und ein Build-Manifest. Ab iOS 27 bevorzugt die App Cryptex, wenn das Gerät den Dienst bereitstellt. Dieses Format benötigt zusätzlich eine Cryptex-Info-Plist und einen Volume-Root-Hash. Ein bereits auf dem Gerät vorhandenes kompatibles Image kann weiterverwendet werden, unabhängig davon, welches moderne Format die App herunterladen würde. Downloads und manuelle Importe verwaltest du in den [Einstellungen für Entwickler-Images](order-3-preferences/topic-3-developer-images.html).
+
+</div>
+</details>
+
+<details>
+<summary>Bedeutet „Installiert“ in den Einstellungen, dass das Image auf meinem Gerät aktiv ist?</summary>
+<div class="faq-answer">
+
+Nein. Der Eintrag bedeutet, dass das vollständige Paket in der lokalen Bibliothek von LocationSimulator gespeichert ist. **Laden** lädt diese Dateien. Die Gerätevorbereitung installiert sie bei Bedarf auf dem physischen Gerät. Cryptex und personalisierte Images können gleichzeitig in der Bibliothek vorhanden sein. Das Löschen eines lokalen Eintrags entfernt kein aktives Image vom Gerät. Weitere Informationen findest du unter [Einstellungen für Entwickler-Images](order-3-preferences/topic-3-developer-images.html).
+
+</div>
+</details>
+
+<details>
+<summary>Was ersetzt „Aktualisieren und erneut versuchen“?</summary>
+<div class="faq-answer">
+
+Die App lädt und prüft neue kompatible Dateien. Anschließend entfernt sie das aktive Entwickler-Image vom physischen Gerät und installiert das neue Paket. Schlägt der Download fehl, bleibt das aktive Image unverändert. Weitere Informationen findest du unter [Physisches Gerät vorbereiten](order-1-get-started/topic-2-developerdiskimage.html).
 
 </div>
 </details>
