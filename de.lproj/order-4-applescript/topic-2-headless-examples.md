@@ -158,9 +158,9 @@ end tell
 
 ## Cryptex-Entwickler-Image installieren
 
-Verwende ein entpacktes Apple-Restore-Verzeichnis oder ein heruntergeladenes
-Cryptex-Verzeichnis, dessen Manifest auf alle vier Dateien verweist. Ersetze den
-Beispielpfad durch den Pfad zu deinem Paket. Lass das physische Gerät verbunden
+Übergib die vier Cryptex-Dateien und ihr Build-Manifest einzeln. Ersetze die
+Beispielpfade durch deine Dateipfade. Dateinamen aus Apple-Restore-Paketen können
+von den hier gezeigten vereinheitlichten Downloadnamen abweichen. Lass das physische Gerät verbunden
 und aktiviere den Entwicklermodus vor dem Ausführen des Skripts. Dieses Beispiel
 wählt das erste physische Gerät aus. Verwende stattdessen dessen ID, wenn mehrere
 Geräte verbunden sind.
@@ -175,8 +175,12 @@ tell application "LocationSpoofer"
 
     -- Ein bereits auf dem Gerät installiertes Entwickler-Image weiterverwenden.
     if developer image mounted of targetDevice is false then
-        mount cryptex developer image targetDevice restore directory ¬
-            (POSIX file "/path/to/Xcode_iOS_DDI_Cryptex")
+        mount cryptex developer image targetDevice ¬
+            image (POSIX file "/path/to/Image.dmg") ¬
+            trust cache (POSIX file "/path/to/Image.dmg.trustcache") ¬
+            cryptex info (POSIX file "/path/to/Image.dmg.cryptex_info") ¬
+            root hash (POSIX file "/path/to/Image.dmg.root_hash") ¬
+            build manifest (POSIX file "/path/to/BuildManifest.plist")
     end if
     log (get developer image mounted of targetDevice)
 end tell
