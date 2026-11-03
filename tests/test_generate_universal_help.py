@@ -149,7 +149,7 @@ class HelpGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(helpgen.HelpBuildError, "broken page link"):
             helpgen.validate_references(localization, english)
 
-    def test_applescript_blocks_include_script_editor_action_and_resource(self) -> None:
+    def test_applescript_blocks_include_copy_action_and_resource(self) -> None:
         english = self.write_localization("en")
         german = self.write_localization("de", translated=True)
         source = 'tell application "LocationSimulator"\n    launch\nend tell'
@@ -165,9 +165,9 @@ class HelpGeneratorTests(unittest.TestCase):
 
         english_help = output / "en.lproj" / "Help.help" / "guide"
         html = (english_help / "device.html").read_text(encoding="utf-8")
-        self.assertIn("Open in Script Editor", html)
+        self.assertIn("Copy to Clipboard", html)
         self.assertIn(
-            "locationsimulator://open-applescript?resource=guide%2Fscripts%2Fdevice-1.applescript",
+            "locationsimulator://copy-applescript?resource=guide%2Fscripts%2Fdevice-1.applescript",
             html,
         )
         self.assertEqual(
@@ -177,7 +177,7 @@ class HelpGeneratorTests(unittest.TestCase):
         german_html = (
             output / "de.lproj" / "Help.help" / "guide" / "device.html"
         ).read_text(encoding="utf-8")
-        self.assertIn("Im Skripteditor öffnen", german_html)
+        self.assertIn("In die Zwischenablage kopieren", german_html)
 
     def test_useful_handler_examples_are_localized_and_exported(self) -> None:
         source_root = Path(__file__).resolve().parents[1]

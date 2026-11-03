@@ -114,8 +114,8 @@ APPLESCRIPT_CONSTANTS = {
 }
 
 APPLESCRIPT_ACTION_LABELS = {
-    "de": "Im Skripteditor öffnen",
-    "en": "Open in Script Editor",
+    "de": "In die Zwischenablage kopieren",
+    "en": "Copy to Clipboard",
 }
 
 
@@ -620,7 +620,7 @@ def render_page(page: Page, locale: str, destination: Path) -> None:
         script_target.parent.mkdir(parents=True, exist_ok=True)
         script_target.write_text(f"{source}\n", encoding="utf-8")
         resource = quote(resource_path.as_posix(), safe="")
-        return f"locationsimulator://open-applescript?resource={resource}"
+        return f"locationsimulator://copy-applescript?resource={resource}"
 
     target.write_text(
         markdown_to_html(
